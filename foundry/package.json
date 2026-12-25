@@ -1,0 +1,1 @@
+{ "name": "aere-starter-foundry", "private": true, "type": "module", "license": "MIT", "engines": { "node": ">=20.19" }, "dependencies": { "@noble/post-quantum": "^0.8.1" } }

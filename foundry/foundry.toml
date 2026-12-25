@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc = "0.8.28"
+
+[rpc_endpoints]
+aere_testnet = "https://testnet-rpc.aere.network"   # chain 28001: its coin has no value
+aere = "https://rpc.aere.network"                   # chain 2800: the coins are real
