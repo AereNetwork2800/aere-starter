@@ -32,7 +32,7 @@ Test coins: [aere.network/testnet](https://aere.network/testnet), one request a 
 ```
 cd foundry
 npm install
-forge test
+forge test                          # the last line must say "3 tests passed": forge exits 0 even when no test ran
 node sign.mjs keygen > key.json
 
 forge create src/PqGate.sol:PqGate --rpc-url aere_testnet --private-key $PRIVATE_KEY --broadcast \
