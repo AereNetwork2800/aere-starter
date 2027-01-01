@@ -1,0 +1,36 @@
+name: tests
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: '20 6 * * 1' }]
+permissions: { contents: read }
+jobs:
+  hardhat:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: hardhat } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+  foundry:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: foundry } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: npm ci
+      - run: forge test
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

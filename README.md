@@ -1,12 +1,13 @@
 # Aere starter
 
-Three small projects to copy from. Each one runs as it is on the public testnet of Aere Network (chain 28001), where the coins have no value.
+Four small projects to copy from. Each one runs as it is on the public testnet of Aere Network (chain 28001), where the coins have no value.
 
 | Folder | What you get |
 |---|---|
 | `hardhat/` | Hardhat 3, TypeScript: a contract that acts only on a post-quantum signature, its tests, and a script that deploys it and uses it |
 | `foundry/` | The same contract with Foundry, and a small signer in Node.js |
 | `pq-account/` | An account whose only key is post-quantum, and a payment made with it |
+| `web/` | A React page with a wallet button: it connects a wallet, adds the network to it, shows the balance and sends a payment |
 
 The contract is `PqGate`. It holds one ML-DSA-44 public key (FIPS 204). Anyone may submit an action; it runs only if it carries a valid signature
 of that key over this chain, this contract, the next nonce and the action itself. Replace the last line of `authorise` with your own code.
@@ -46,6 +47,20 @@ cast send $GATE "authorise(bytes32,bytes)" $ACTION "$(node sign.mjs sign key.jso
 ```
 
 Send the same signature again and the contract answers `NotAuthorised()`.
+
+## Web page
+
+Node.js 22.12 or newer, and a browser with a wallet.
+
+```
+cd web
+npm install
+npm run dev
+```
+
+The network comes from [viem](https://viem.sh), which has carried `aere` and `aereTestnet` since version 2.58.19. `npm test` builds the page and
+opens it in a headless browser with a stand-in wallet; the last line should be `7 checks passed` (once, before the first test:
+`npx playwright install chromium`). Step by step: [Add a wallet button](https://aere.network/docs/build/wallet-button).
 
 ## Two things to know
 
