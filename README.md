@@ -1,6 +1,6 @@
 # Aere starter
 
-Four small projects to copy from. Each one runs as it is on the public testnet of Aere Network (chain 28001), where the coins have no value.
+Five small projects to copy from. Each one runs as it is on the public testnet of Aere Network (chain 28001), where the coins have no value.
 
 | Folder | What you get |
 |---|---|
@@ -8,6 +8,7 @@ Four small projects to copy from. Each one runs as it is on the public testnet o
 | `foundry/` | The same contract with Foundry, and a small signer in Node.js |
 | `pq-account/` | An account whose only key is post-quantum, and a payment made with it |
 | `web/` | A React page with a wallet button: it connects a wallet, adds the network to it, shows the balance and sends a payment |
+| `safe-pq-owner/` | A Safe (an account that needs several signatures) whose owners sign with post-quantum keys, and a payment from it |
 
 The contract is `PqGate`. It holds one ML-DSA-44 public key (FIPS 204). Anyone may submit an action; it runs only if it carries a valid signature
 of that key over this chain, this contract, the next nonce and the action itself. Replace the last line of `authorise` with your own code.

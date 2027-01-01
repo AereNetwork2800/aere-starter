@@ -1,0 +1,15 @@
+{
+  "name": "aere-starter-safe-pq-owner",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "test": "node run.mjs --check",
+    "testnet": "node run.mjs --testnet"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.7.1",
+    "ethers": "^6.15.0",
+    "solc": "0.8.26"
+  }
+}
